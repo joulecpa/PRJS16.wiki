@@ -8,8 +8,19 @@ The following is a step by step process of setting up postfix with basic mail se
 
 1. To install postfix on Ubuntu the command is: `sudo apt install postfix`. Additionally you may want to install mailutils for mailx if you happen to not have the mail command already available on your system. The command to do so is `sudo apt install mailutils`
 
-2. The default installation of postfix should be able to send mail at least locally on the system. 
+2. The default installation of postfix should be able to send mail at least locally on the system. In order to confirm this we can attempt to send mail from one user on the system to another. To create a new user to facilitate this test you may do the following:
 
+    ```
+    $ sudo useradd -m -s /bin/bash newUser
+    $ sudo passwd newUser 
+    ```
+
+3. Once you have at least two users on the system, you can begin testing the default postfix setup. We will be doing this through the use of telnet on the localhost.
+
+   First let use establish the connection with telnet with the localhost on port 25 which is the port for MTAs like postfix
+   ```   
+   $ telnet localhost 25
+   ```
 
 
 
