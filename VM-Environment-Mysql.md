@@ -6,7 +6,7 @@ Normally this arrangement would be done on two different machines so that there 
 
 The following is a step by step process of setting this up:
 
-**Do note that the following instructions are targeted towards systems running Ubuntu but can be generally applied to systems that run some form of Linux distribution albeit with differences depending on the distribution. The following does not go through the build process of mysql.**
+***Do note that the following instructions are targeted towards systems running Ubuntu but can be generally applied to systems that run some form of Linux distribution albeit with differences depending on the distribution. The following does not go through the build process of mysql.***
 
 1. To install mysql on Ubuntu the command is: `sudo apt install mysql-server-$VERSION`. For us the `$VERSION` was 5.7. This will set up the default mysql service and will more or less run right out of the box.
 
