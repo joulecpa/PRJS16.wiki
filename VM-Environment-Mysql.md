@@ -1,7 +1,4 @@
-# Overview - WIP
-This page will cover the various services that have been configured on the **Ubuntu** VM. Much of the content here is written with Linux/Unix based distributions (in particular Ubuntu) in mind thus the setup instructions may not be fully applicable for other systems.
-
-## Mysql Databases
+# Mysql Databases
 
 There are two instances of mysql-server running in parallel on the VM. The reasoning for having a dual instance on the same machine is to allow for a backup/restore methodology in the case a database goes down. The methodology in short is to have each write to a database occur to both instances and each read will be based on pairing a particular database with one of our applications (web or android). In the case of one mysql instance being unreachable by an application, it will fall back to the other. With this mirroring it will allow for us to avoid potential down time and easier restoration of data.
 
@@ -9,7 +6,9 @@ Normally this arrangement would be done on two different machines so that there 
 
 The following is a step by step process of setting this up:
 
-1. Installing mysql on Ubuntu is: `sudo apt install mysql-server-$VERSION`. For us the `$VERSION` was 5.7. This will set up the default mysql service and will more or less run right out of the box.
+**Do note that the following instructions are targeted towards systems running Ubuntu but can be generally applied to systems that run some form of Linux distribution albeit with differences depending on the distribution. The following does not go through the build process of mysql.**
+
+1. To install mysql on Ubuntu the command is: `sudo apt install mysql-server-$VERSION`. For us the `$VERSION` was 5.7. This will set up the default mysql service and will more or less run right out of the box.
 
 2. To begin configuring for multiple instances we must make changes to **my.cnf** which is the main configuration file for mysql located normally in `/etc/mysql`. Rather than editing the my.cnf file directly, make a copy of it (as my.cnf.old for example) so you can keep the original working configuration for reference.
 
