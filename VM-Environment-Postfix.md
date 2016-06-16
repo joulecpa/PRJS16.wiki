@@ -22,7 +22,42 @@ The following is a step by step process of setting up postfix with basic mail se
    $ telnet localhost 25
    ```
 
+   On a successful connection you should see something like the following:
+   ```
+   Trying 127.0.0.1...
+   Connected to localhost.
+   Escape character is '^]'.
+   220 localhost.localdomain ESMTP Postfix (Ubuntu)
+   ```
 
+   If you were unsuccessful then perhaps check if the postfix service has been started and if not start it:
+   ```
+   sudo postfix status
+   sudo postfix start
+   ```
+
+   When you've been able to establish a connection we can now attempt to send an email locally on the system via smtp commands:
+   ```
+   ehlo localhost
+   mail from: root@localhost
+   rcpt to: newUser@localhost
+   data
+   Subject: My first mail on Postfix
+
+   Hi,
+   Are you there?
+   regards,
+   Admin
+   . (Type the .[dot] in a new Line and press Enter )
+   quit
+   ```
+
+   Now we can check if our newUser was able to receive the mail:
+   ```
+   su - newUser
+   mail
+   ```
+   If we were successful then our mail server is in a working state albeit only capable of local mail.
 
 
 ## References
